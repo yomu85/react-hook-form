@@ -18,7 +18,7 @@ const Input = React.forwardRef<
 ))
 
 const App = () => {
-  const { register, handleSubmit } = useForm<IFormValues>({
+  const { register, handleSubmit, formState: {errors} } = useForm<IFormValues>({
     defaultValues: {
       "이름": "",
       "지역": ""
@@ -29,7 +29,11 @@ const App = () => {
   }
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <Input label="이름" {...register("이름")} />
+      <Input label="이름" {...register("이름", {required: "이름을 입력해주세요"})} />
+      {/* 에러 메시지 표시 */}
+      {errors["이름"] && (
+        <span style={{ color: "red", fontSize: "12px"}}> {errors["이름"].message}</span>
+      )}
       <Input label="지역" {...register("지역")} />
       <Button>제출</Button>
     </form>
